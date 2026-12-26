@@ -1,0 +1,694 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vehicle Intelligence</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        :root {
+            --primary: #3157d5;
+            --primary-dark: #203fae;
+            --navy: #111c35;
+            --muted: #78849a;
+            --border: #e6eaf1;
+            --white: #ffffff;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--navy);
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 18px #111c351c;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            background: #3157d5;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .brand span {
+            color: #82a4ff;
+        }
+
+        .status {
+            color: #86efac;
+            font-size: 13px;
+            background: #ffffff12;
+            padding: 9px 15px;
+            border-radius: 30px;
+        }
+
+        /* Main */
+        .main {
+            max-width: 1150px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading .eyebrow {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h1 {
+            font-size: 30px;
+            margin-bottom: 9px;
+            color: #172033;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 28px;
+            box-shadow: 0 8px 30px #17203308;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 9px;
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            background: #edf2ff;
+            color: var(--primary);
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .card-header h2 {
+            font-size: 18px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        /* Upload */
+        .upload-area {
+            border: 2px dashed #cbd5e8;
+            background: #f8faff;
+            border-radius: 13px;
+            padding: 27px 18px;
+            text-align: center;
+            transition: .2s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: #f2f5ff;
+        }
+
+        .upload-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .upload-area h3 {
+            font-size: 15px;
+            margin-bottom: 7px;
+        }
+
+        .upload-area p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 18px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        input[type="file"]::file-selector-button {
+            border: none;
+            background: #e7edff;
+            color: var(--primary);
+            padding: 9px 13px;
+            border-radius: 7px;
+            margin-right: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .preview {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 18px;
+            display: none;
+        }
+
+        /* Model selector */
+        .field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 24px 0 9px;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce2ed;
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+            color: #172033;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px #3157d51a;
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 22px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: .65;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Results */
+        .empty-state {
+            text-align: center;
+            padding: 55px 15px;
+            color: #94a3b8;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #475569;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+        }
+
+        .result {
+            background: #f8faff;
+            border: 1px solid #e0e8ff;
+            border-radius: 13px;
+            padding: 20px;
+        }
+
+        .result-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .result-top h3 {
+            font-size: 15px;
+            color: #243b80;
+        }
+
+        .success-tag {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .result-image {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .prediction-label {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .prediction-class {
+            font-size: 25px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-top: 1px solid #e4eaf5;
+            font-size: 13px;
+        }
+
+        .result-item span {
+            color: var(--muted);
+        }
+
+        .result-item strong {
+            color: #243b80;
+            text-align: right;
+        }
+
+        /* Confidence */
+        .confidence-header {
+            display: flex;
+            justify-content: space-between;
+            margin: 18px 0 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .confidence-header span:first-child {
+            color: #64748b;
+        }
+
+        .confidence-header span:last-child {
+            color: var(--primary);
+        }
+
+        .progress {
+            height: 9px;
+            background: #e3e9f5;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #3157d5, #6d91ff);
+            border-radius: 20px;
+            transition: width .5s ease;
+        }
+
+        /* Messages */
+        .message {
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 55px 10px;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .spinner {
+            width: 38px;
+            height: 38px;
+            border: 4px solid #dce5ff;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media(max-width: 750px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                margin: 30px auto;
+            }
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            .page-heading h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 21px;
+            }
+
+            .brand h2 {
+                font-size: 15px;
+            }
+
+            .status {
+                font-size: 11px;
+                padding: 7px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="brand">
+        <div class="brand-icon">🚘</div>
+        <h2>AI <span>Vehicle</span> Intelligence</h2>
+    </div>
+    <div class="status">● System Online</div>
+</nav>
+
+<main class="main">
+
+    <div class="page-heading">
+        <div class="eyebrow">Deep Learning Research Project</div>
+        <h1>Vehicle Classification Dashboard</h1>
+        <p>Upload a vehicle image and let artificial intelligence identify its category.</p>
+    </div>
+
+    {% if error %}
+        <div class="message error">{{ error }}</div>
+    {% endif %}
+
+    <div class="dashboard">
+
+        <!-- Upload section -->
+        <section class="card">
+
+            <div class="card-header">
+                <div class="card-icon">📤</div>
+                <h2>Image Analysis</h2>
+            </div>
+
+            <p class="description">
+                Upload a vehicle image and select a deep learning model to perform classification.
+            </p>
+
+            <form id="uploadForm"
+                  method="POST"
+                  action="{% url 'upload_vehicle' %}"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="upload-area">
+                    <div class="upload-icon">🖼️</div>
+                    <h3>Select Vehicle Image</h3>
+                    <p>Supported formats: JPG, JPEG, PNG, WEBP</p>
+
+                    <input type="file"
+                           name="vehicle_image"
+                           id="vehicleImage"
+                           accept=".jpg,.jpeg,.png,.webp"
+                           required>
+                </div>
+
+                <img id="imagePreview"
+                     class="preview"
+                     alt="Vehicle preview">
+
+                <label class="field-label" for="model">
+                    Select Deep Learning Model
+                </label>
+
+                <select name="model_name" id="model" required>
+                    <option value="resnet50">ResNet50</option>
+                    <option value="efficientnet_b0">EfficientNet-B0</option>
+                    <option value="mobilenet_v3_large">MobileNetV3-Large</option>
+                </select>
+
+                <button type="submit" class="btn" id="submitBtn">
+                      Analyze Vehicle
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Results section -->
+        <section class="card">
+
+            <div class="card-header">
+                <div class="card-icon">🧠</div>
+                <h2>Classification Results</h2>
+            </div>
+
+            <p class="description">
+                The predicted vehicle class and model confidence will appear here.
+            </p>
+
+            <div id="resultArea">
+                <div class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <h3>No Prediction Yet</h3>
+                    <p>Your vehicle analysis is waiting to begin.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+</main>
+
+<footer class="footer">
+    AI Vehicle Classification System · Deep Learning Research Project
+</footer>
+
+<script>
+const form = document.getElementById('uploadForm');
+const input = document.getElementById('vehicleImage');
+const preview = document.getElementById('imagePreview');
+const button = document.getElementById('submitBtn');
+const resultArea = document.getElementById('resultArea');
+
+// Image preview
+input.addEventListener('change', function () {
+    const file = this.files[0];
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = 'block';
+    } else {
+        preview.style.display = 'none';
+    }
+});
+
+// Classification request
+form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    if (!input.files.length) {
+        alert('Please select a vehicle image.');
+        return;
+    }
+
+    const formData = new FormData(form);
+
+    button.disabled = true;
+    button.textContent = 'Processing...';
+
+    resultArea.innerHTML = `
+        <div class="loading">
+            <div class="spinner"></div>
+            <strong>AI is analyzing your vehicle...</strong>
+            <p style="margin-top:8px;color:#78849a;">
+                Please wait while the model processes the image.
+            </p>
+        </div>
+    `;
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.error || 'Classification failed.');
+        }
+
+        const confidence = Number(data.confidence);
+
+        if (!Number.isFinite(confidence)) {
+            throw new Error('Invalid confidence value returned by server.');
+        }
+
+        resultArea.innerHTML = `
+            <div class="result">
+
+                <div class="result-top">
+                    <h3>Prediction Complete</h3>
+                    <span class="success-tag">SUCCESS</span>
+                </div>
+
+                <img class="result-image"
+                     src="${escapeHTML(data.image_url)}"
+                     alt="Analyzed vehicle">
+
+                <div class="prediction-label">PREDICTED VEHICLE CLASS</div>
+
+                <div class="prediction-class">
+                    ${escapeHTML(data.vehicle_class)}
+                </div>
+
+                <div class="confidence-header">
+                    <span>Model Confidence</span>
+                    <span>${confidence.toFixed(2)}%</span>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width:${Math.max(0, Math.min(100, confidence))}%">
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <span>Selected Model</span>
+                    <strong>${escapeHTML(data.model)}</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>File Name</span>
+                    <strong>${escapeHTML(data.filename || 'Uploaded image')}</strong>
+                </div>
+
+            </div>
+        `;
+
+    } catch (error) {
+        console.error('Classification error:', error);
+
+        resultArea.innerHTML = `
+            <div class="message error">
+                <strong>Classification Error</strong>
+                <p style="margin-top:6px;">${escapeHTML(error.message)}</p>
+            </div>
+        `;
+
+    } finally {
+        button.disabled = false;
+        button.textContent = '  Analyze Vehicle';
+    }
+});
+
+function escapeHTML(value) {
+    const element = document.createElement('div');
+    element.textContent = String(value);
+    return element.innerHTML;
+}
+</script>
+
+</body>
+</html>

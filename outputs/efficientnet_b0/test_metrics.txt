@@ -1,0 +1,6 @@
+Model: efficientnet_b0
+Test images: 5943
+Accuracy: 0.7893
+Macro precision: 0.8003
+Macro recall: 0.8253
+Macro F1: 0.8101

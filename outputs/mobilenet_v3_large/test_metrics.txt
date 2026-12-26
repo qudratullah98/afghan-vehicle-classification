@@ -1,0 +1,6 @@
+Model: mobilenet_v3_large
+Test images: 5943
+Accuracy: 0.7688
+Macro precision: 0.7939
+Macro recall: 0.8370
+Macro F1: 0.8082

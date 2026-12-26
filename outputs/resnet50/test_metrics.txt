@@ -1,0 +1,6 @@
+Model: resnet50
+Test images: 5943
+Accuracy: 0.7971
+Macro precision: 0.8134
+Macro recall: 0.8280
+Macro F1: 0.8196

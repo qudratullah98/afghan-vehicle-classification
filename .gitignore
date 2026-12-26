@@ -1,0 +1,44 @@
+
+# Dataset and uploaded images
+uploads/
+datasets/
+dataset/
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Django database
+db.sqlite3
+db.sqlite3-journal
+*.sqlite3
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+.ipynb_checkpoints/
+
+# Unnecessary training checkpoints
+**/last_checkpoint.pth
+**/*_backup.pth
+**/*_first_epoch.pth
